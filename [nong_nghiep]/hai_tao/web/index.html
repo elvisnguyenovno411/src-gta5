@@ -17,26 +17,7 @@
             </header>
 
             <div id="field">
-                <svg class="tree" viewBox="0 0 400 360" aria-hidden="true">
-                    <path d="M186 360 L190 230 Q170 205 140 195 Q172 196 192 214 L196 170 L206 170 L208 214 Q230 192 262 190 Q232 204 212 232 L216 360 Z" fill="#7a4e2d"/>
-                    <path d="M196 360 L199 230 L203 230 L206 360 Z" fill="#5e3a1f" opacity=".5"/>
-                    <g fill="#3f8f3a">
-                        <circle cx="200" cy="120" r="92"/>
-                        <circle cx="118" cy="150" r="66"/>
-                        <circle cx="284" cy="150" r="66"/>
-                        <circle cx="150" cy="80" r="62"/>
-                        <circle cx="252" cy="80" r="62"/>
-                    </g>
-                    <g fill="#4ea547">
-                        <circle cx="180" cy="95" r="58"/>
-                        <circle cx="262" cy="125" r="44"/>
-                        <circle cx="128" cy="135" r="40"/>
-                    </g>
-                    <g fill="#5fb956" opacity=".8">
-                        <circle cx="165" cy="70" r="26"/>
-                        <circle cx="240" cy="62" r="20"/>
-                    </g>
-                </svg>
+                <canvas id="tree" class="tree" width="400" height="360" aria-hidden="true"></canvas>
 
                 <div id="apples"></div>
 
@@ -68,6 +49,7 @@
         </svg>
     </template>
 
+    <script src="tree.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
