@@ -25,8 +25,8 @@ Config.Target = {
 Config.Progress = 'Đang hái cà phê...'
 
 Config.Animation = {
-    dict = 'amb@world_human_gardener_plant@male@base',  -- ngồi xuống hái
-    clip = 'base',
+    dict = 'anim@amb@business@weed@weed_inspecting_lo_med_hi@',  -- ngồi xổm, hai tay hái lá ngang tầm bụi
+    clip = 'weed_crouch_checkingleaves_idle_01_inspector',
     flag = 1,   -- toàn thân, lặp lại
 }
 
