@@ -3,6 +3,26 @@ local readyAt = {}   -- [chỉ số cây] = os.time() khi cây ra quả lại
 local pending = {}   -- [source] = { tree = chỉ số cây, apples = số táo, started = GetGameTimer() }
 local PENDING_TIMEOUT = 120000  -- sau 2 phút không kéo xong thì coi như bỏ
 
+local crop = {}      -- [chỉ số cây] = số táo đang có trên cây (quay ngẫu nhiên khi cây chín)
+
+local function rollCrop()
+    local total = 0
+    for _, h in ipairs(Config.Harvests) do total = total + h.weight end
+    local pick = math.random() * total
+    for _, h in ipairs(Config.Harvests) do
+        pick = pick - h.weight
+        if pick <= 0 then return math.random(h.min, h.max) end
+    end
+    local last = Config.Harvests[#Config.Harvests]
+    return math.random(last.min, last.max)
+end
+
+-- Số táo của cây; cây vừa chín lại thì quay mùa mới
+local function applesOn(tree)
+    if not crop[tree] then crop[tree] = rollCrop() end
+    return crop[tree]
+end
+
 local function secondsLeft(tree)
     return math.max(0, (readyAt[tree] or 0) - os.time())
 end
@@ -32,7 +52,7 @@ lib.callback.register(resource .. ':start', function(src, tree)
     if left > 0 then return false, 'cooldown', left end
     if isTaken(src, tree) then return false, 'busy' end
 
-    local apples = math.random(Config.Apples.min, Config.Apples.max)
+    local apples = applesOn(tree)
     if not exports.ox_inventory:CanCarryItem(src, Config.Item, apples) then return false, 'full' end
 
     pending[src] = { tree = tree, apples = apples, started = GetGameTimer() }
@@ -57,6 +77,7 @@ lib.callback.register(resource .. ':finish', function(src, tree)
     if not exports.ox_inventory:AddItem(src, Config.Item, job.apples) then return false, 'full' end
 
     readyAt[tree] = os.time() + Config.Cooldown
+    crop[tree] = nil   -- mùa sau quay lại khi cây chín
     return true, job.apples
 end)
 

@@ -12,7 +12,7 @@
 
 ## Hái táo
 
-Nhìn vào cây, chọn **Hái táo**. Màn hình hiện cây có 4–7 quả và một cái rổ; giữ chuột kéo từng quả vào rổ. Hết táo thì nhận đúng số quả đó. Esc hoặc nút X để dừng. Mỗi cây ra quả lại sau 5 phút. Tọa độ cây ở `hai_tao/config.lua` → `Config.Trees`. Xem thử màn hình: mở `hai_tao/web/index.html` bằng trình duyệt.
+Nhìn vào cây, chọn **Hái táo**. Mỗi cây tự ra mùa ngẫu nhiên khi chín (ít 1–3, vừa 4–7, sai quả 8–12; chỉnh ở `Config.Harvests`), giữ nguyên tới khi có người hái xong. Màn hình hiện đúng số quả đó và một cái rổ; giữ chuột kéo từng quả vào rổ. Hết táo thì nhận đúng số quả đó. Esc hoặc nút X để dừng. Mỗi cây ra quả lại sau 5 phút. Tọa độ cây ở `hai_tao/config.lua` → `Config.Trees`. Xem thử màn hình: mở `hai_tao/web/index.html` bằng trình duyệt.
 
 ## Thêm tọa độ bụi
 

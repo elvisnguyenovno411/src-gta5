@@ -159,8 +159,14 @@ function open(apples) {
         basketDrawn = true;
     }
     const spots = window.Scene.drawFoliage(foliage);
-    const gap = Math.min(window.innerWidth, window.innerHeight) * 0.11;
-    pickSpots(spots, total, gap).forEach(makeApple);
+    // Cây sai quả thì xếp sát nhau hơn cho đủ chỗ
+    let gap = Math.min(window.innerWidth, window.innerHeight) * 0.11;
+    let chosen = pickSpots(spots, total, gap);
+    while (chosen.length < total && gap > 20) {
+        gap *= 0.85;
+        chosen = pickSpots(spots, total, gap);
+    }
+    chosen.forEach(makeApple);
     total = applesLayer.children.length;
     updateCount();
 }

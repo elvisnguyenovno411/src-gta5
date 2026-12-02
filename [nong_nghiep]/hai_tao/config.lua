@@ -2,7 +2,14 @@ Config = {}
 
 -- Vật phẩm nhận được (khai báo trong ox_inventory/data/items.lua, ảnh ở web/images/apple.png)
 Config.Item = 'apple'
-Config.Apples = { min = 4, max = 7 }   -- số táo trên cây mỗi lần hái = số táo nhận được
+-- Mỗi cây tự ra một mùa ngẫu nhiên khi chín (lúc server bật hoặc khi hết thời gian chờ).
+-- Số táo trên cây = số táo nhận được, giữ nguyên tới khi có người hái xong.
+-- weight: tỉ lệ xuất hiện (tổng không cần bằng 100)
+Config.Harvests = {
+    { name = 'ít',      min = 1, max = 3,  weight = 30 },
+    { name = 'vừa',     min = 4, max = 7,  weight = 50 },
+    { name = 'sai quả', min = 8, max = 12, weight = 20 },
+}
 
 Config.Cooldown = 300                  -- mỗi cây ra quả lại sau bao nhiêu giây
 Config.MinSecondsPerApple = 0.3        -- server từ chối nếu kéo xong nhanh hơn mức này (chống gian lận)
