@@ -25,13 +25,24 @@ local function itemLabel()
     return item and item.label or Config.Item
 end
 
-local function harvest(point)
+-- Quay người về chỗ người chơi vừa nhắm vào bụi (điểm chạm của ox_target)
+local function faceTowards(coords)
+    if not coords then return end
+    local ped = cache.ped
+    local pos = GetEntityCoords(ped)
+    if #(pos.xy - coords.xy) < 0.2 then return end
+    TaskTurnPedToFaceCoord(ped, coords.x, coords.y, coords.z, 600)
+    Wait(600)
+end
+
+local function harvest(point, aimedAt)
     if busy then return end
 
     local ok, reason, secondsLeft = lib.callback.await(resource .. ':start', false, point)
     if not ok then return notifyFail(reason, secondsLeft) end
 
     busy = true
+    faceTowards(aimedAt)
     local finished = lib.progressCircle({
         duration = Config.Duration,
         label = Config.Progress,
@@ -74,7 +85,7 @@ for index, bush in ipairs(Config.Bushes) do
                 icon = Config.Target.icon,
                 distance = 2.0,
                 canInteract = function() return not busy end,
-                onSelect = function() harvest(index) end,
+                onSelect = function(data) harvest(index, data and data.coords) end,
             },
         },
     })
