@@ -14,7 +14,7 @@ Config.Zone = {
     length = 1.4,    -- bề dọc hàng (m), nhỏ hơn khoảng cách bụi để hai bụi không chồng nhau
     height = 3.0,    -- chiều cao, phủ từ mặt đất lên trên đầu (m)
 }
-Config.Spacing = 1.57                  -- khoảng cách giữa hai bụi liền nhau trong hàng (m)
+Config.Spacing = 2.5                   -- khoảng cách giữa hai bụi liền nhau trong hàng (m)
 Config.MaxDistance = 3.0               -- server chỉ chấp nhận khi người chơi đứng gần bụi trong khoảng này
 
 Config.Target = {
