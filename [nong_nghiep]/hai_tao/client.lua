@@ -99,7 +99,7 @@ for index, point in ipairs(Config.Trees) do
     local forward = Config.Zone.forward
     exports.ox_target:addBoxZone({
         name = ('%s:%d'):format(resource, index),
-        coords = vec3(point.x - math.sin(rad) * forward, point.y + math.cos(rad) * forward, point.z + 0.5),
+        coords = vec3(point.x - math.sin(rad) * forward, point.y + math.cos(rad) * forward, point.z + (Config.Zone.raise or 0.5)),
         size = vec3(Config.Zone.width, Config.Zone.length, Config.Zone.height),
         rotation = heading,
         debug = Config.Debug,

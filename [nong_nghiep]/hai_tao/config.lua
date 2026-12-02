@@ -10,10 +10,11 @@ Config.Debug = true                    -- hiện khung vùng hái để kiểm t
 
 -- Vùng hái quanh mỗi cây (hộp xoay theo hướng người đứng lấy tọa độ)
 Config.Zone = {
-    width = 3.0,
-    length = 3.0,
-    height = 4.0,
-    forward = 1.0,   -- đẩy vùng về phía trước mặt người đứng, nơi có thân cây (m)
+    width = 5.0,     -- bề ngang (m)
+    length = 5.0,    -- bề sâu theo hướng nhìn (m)
+    height = 7.0,    -- chiều cao (m)
+    forward = 1.5,   -- đẩy vùng về phía trước mặt người đứng, nơi có thân cây (m)
+    raise = 2.0,     -- nâng tâm vùng lên so với tọa độ (m): phủ từ dưới chân tới ngọn cây
 }
 Config.MaxDistance = 4.0               -- server chỉ chấp nhận khi người chơi đứng gần cây trong khoảng này
 
@@ -48,4 +49,6 @@ Config.Trees = {
     vector4(-1804.2770, 2011.6068, 128.7106, 38.6827), -- cây 15
     vector4(-1808.6740, 2019.4617, 133.0835, 28.4465), -- cây 16
     vector4(-1814.1791, 2009.1393, 130.7929, 30.7302), -- cây 17
+    vector4(-1794.1445, 2011.7917, 128.1264, 26.7125), -- cây 18
+    vector4(-1797.4294, 2020.2780, 130.7937, 39.6259), -- cây 19
 }
