@@ -1,0 +1,14 @@
+# Bí mật và cấu hình riêng
+.env
+*.env
+.dev.vars
+*.key
+*.pem
+# Bản sao lưu và file tạm
+*.bak
+*.bkp
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
