@@ -39,7 +39,7 @@ local function harvest(point)
         useWhileDead = false,
         canCancel = true,
         disable = { move = true, car = true, combat = true },
-        anim = { dict = Config.Animation.dict, clip = Config.Animation.clip },
+        anim = { dict = Config.Animation.dict, clip = Config.Animation.clip, flag = Config.Animation.flag },
     })
 
     if not finished then

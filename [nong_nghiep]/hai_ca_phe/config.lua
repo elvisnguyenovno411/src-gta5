@@ -25,8 +25,9 @@ Config.Target = {
 Config.Progress = 'Đang hái cà phê...'
 
 Config.Animation = {
-    dict = 'amb@prop_human_movie_bulb@base',
+    dict = 'amb@world_human_gardener_plant@male@base',  -- ngồi xuống hái
     clip = 'base',
+    flag = 1,   -- toàn thân, lặp lại
 }
 
 -- Mỗi hàng cà phê: { bụi đầu, bụi cuối }. Code tự chia đều theo Config.Spacing,
