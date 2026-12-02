@@ -16,7 +16,7 @@ Config.Zone = {
     forward = 1.5,   -- đẩy vùng về phía trước mặt người đứng, nơi có thân cây (m)
     raise = 2.0,     -- nâng tâm vùng lên so với tọa độ (m): phủ từ dưới chân tới ngọn cây
 }
-Config.MaxDistance = 4.0               -- server chỉ chấp nhận khi người chơi đứng gần cây trong khoảng này
+Config.MaxDistance = 6.0               -- server chỉ chấp nhận khi người chơi đứng gần cây trong khoảng này
 
 Config.Target = {
     label = 'Hái táo',
