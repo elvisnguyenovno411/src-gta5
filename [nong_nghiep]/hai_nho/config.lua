@@ -6,7 +6,7 @@ Config.Amount = { min = 2, max = 4 }   -- số lượng mỗi lần hái
 
 Config.Duration = 5000                 -- thời gian hái (ms)
 Config.Cooldown = 300                  -- mỗi bụi mọc lại sau bao nhiêu giây
-Config.Debug = true                    -- hiện khung vùng hái để kiểm tra; đổi thành false khi xong
+Config.Debug = false                   -- hiện khung vùng hái để kiểm tra; đổi thành false khi xong
 
 -- Vùng hái của mỗi bụi: hộp xoay dọc theo hàng
 Config.Zone = {
