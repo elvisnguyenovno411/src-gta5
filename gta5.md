@@ -73,10 +73,10 @@ Ghi **Đã push** khi đã xác minh bản thay đổi đang báo có trên đú
 - **Nhánh làm việc** — `main`.
 - **server.cfg** — Đã thêm `ensure [jobs]` sau `ensure [assets]` (2026-12-02). Bản trước khi sửa: `server.cfg.pre-jobs.bak` cùng thư mục.
 - **Yêu cầu đã chốt** — Dùng chung thư mục và tài liệu. Claude và Codex thay nhau kiểm tra, sửa và kiểm tra lại. Đọc lại file trước mỗi lần báo cáo và luôn kèm trạng thái GitHub. Mỗi cơ chế có file riêng và các nghề liên quan dùng chung thư mục. Người dùng cho phép commit và push lên GitHub sau mỗi lần sửa.
-- **Việc hiện tại** — Claude đã nối `[jobs]` với repo. Chưa có nghề nào; chờ người dùng chọn nghề đầu tiên.
-- **Kiểm tra chéo dự án** — Chưa có code nghề để kiểm tra.
-- **GitHub** — Commit thiết lập đã push lên `main`.
-- **Bước tiếp theo** — Người dùng chọn nghề đầu tiên; Claude viết, Codex kiểm tra.
+- **Việc hiện tại** — Claude làm 2 nghề hái: `[jobs]/[nong_nghiep]/hai_nho` (item `grape`, vườn bên phải xưởng rượu) và `[jobs]/[nong_nghiep]/hai_ca_phe` (item mới `coffee_beans`, vườn bên trái). Điểm hái lấy từ `Config.Points` (vector3); người dùng sẽ gửi tọa độ từng bụi. Ngoài repo đã sửa: `[ox]/ox_inventory/data/items.lua` thêm `coffee_beans` (sao lưu `items.lua.pre-coffee_beans.bak`) và ảnh `[ox]/ox_inventory/web/images/coffee_beans.png`.
+- **Kiểm tra chéo dự án** — Đang chờ Codex review `hai_nho`, `hai_ca_phe`. Chưa chạy trong game: máy không có trình kiểm cú pháp Lua và chưa có tọa độ bụi. Cần kiểm: cú pháp Lua, luồng ox_target → progressCircle → server cấp item, chặn hái khi xa/đang chờ/túi đầy/hủy giữa chừng.
+- **GitHub** — Xem commit mới nhất trên `main`.
+- **Bước tiếp theo** — Người dùng gửi tọa độ bụi; Codex review; khởi động lại server (để ox_inventory nạp `coffee_beans`) rồi thử hái.
 
 ## 7. Tổ chức thư mục nghề và file cơ chế
 
