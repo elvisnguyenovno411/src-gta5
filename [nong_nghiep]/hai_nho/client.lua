@@ -71,11 +71,14 @@ end
 
 -- Tọa độ là chỗ người chơi đứng (z ở ngang hông), nên hạ tâm hộp xuống một chút
 -- và kéo dài từ mặt đất lên trên đầu để tia nhìn trúng bụi.
+-- Hàng có height lớn hơn mặc định chỉ nới phần trên, đáy hộp giữ nguyên.
 for index, bush in ipairs(Config.Bushes) do
+    local height = bush.height or Config.Zone.height
+    local length = bush.length or Config.Zone.length
     exports.ox_target:addBoxZone({
         name = ('%s:%d'):format(resource, index),
-        coords = bush.coords - vec3(0.0, 0.0, 0.3),
-        size = vec3(Config.Zone.width, Config.Zone.length, Config.Zone.height),
+        coords = bush.coords + vec3(0.0, 0.0, (height - Config.Zone.height) / 2 - 0.3),
+        size = vec3(Config.Zone.width, length, height),
         rotation = bush.heading,
         debug = Config.Debug,
         options = {

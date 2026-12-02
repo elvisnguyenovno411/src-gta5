@@ -2,8 +2,13 @@
 -- Chạy ở cả client và server nên chỉ số bụi hai bên luôn khớp nhau.
 Config.Bushes = {}
 
-local function add(x, y, z, heading)
-    Config.Bushes[#Config.Bushes + 1] = { coords = vec3(x, y, z), heading = heading }
+local function add(x, y, z, heading, row)
+    Config.Bushes[#Config.Bushes + 1] = {
+        coords = vec3(x, y, z),
+        heading = heading,
+        height = row and row.height,   -- tùy chọn riêng từng hàng, nil = dùng Config.Zone
+        length = row and row.length,
+    }
 end
 
 for _, row in ipairs(Config.Rows or {}) do
@@ -15,7 +20,7 @@ for _, row in ipairs(Config.Rows or {}) do
 
     for i = 0, steps do
         local t = i / steps
-        add(first.x + dx * t, first.y + dy * t, first.z + dz * t, heading)
+        add(first.x + dx * t, first.y + dy * t, first.z + dz * t, heading, row)
     end
 end
 
