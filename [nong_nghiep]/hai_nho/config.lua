@@ -25,8 +25,9 @@ Config.Target = {
 Config.Progress = 'Đang hái nho...'
 
 Config.Animation = {
-    dict = 'amb@prop_human_movie_bulb@base',
-    clip = 'base',
+    dict = 'anim@amb@business@weed@weed_inspecting_lo_med_hi@',  -- ngồi xổm, hai tay hái lá ngang tầm bụi
+    clip = 'weed_crouch_checkingleaves_idle_01_inspector',
+    flag = 1,   -- toàn thân, lặp lại
 }
 
 -- Mỗi hàng nho: { bụi đầu, bụi cuối }. Code tự chia đều theo Config.Spacing,
