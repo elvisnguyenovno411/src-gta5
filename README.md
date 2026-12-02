@@ -8,7 +8,7 @@ Bộ nghề nông cho server **Qbox (qbx_core)**, viết bằng Lua, dùng **ox_
 | Hái nho | `[nong_nghiep]/hai_nho` | Alt nhìn vào bụi → **Hái nho** → ngồi hái 5 giây | `grape` 2–4 |
 | Hái táo | `[nong_nghiep]/hai_tao` | Alt nhìn vào cây → **Hái táo** → màn hình kéo từng quả vào rổ | `apple` 1–12 (mỗi cây ngẫu nhiên) |
 
-Mỗi khu có một bảng gỗ ghi tên nghề (Hái táo, Hái cà phê, Hái nho) nằm sẵn trong thư mục nghề, chép repo là có. Mỗi bụi/cây có thời gian chờ riêng (mặc định 5 phút). Server tự kiểm tra khoảng cách, thời gian hái, túi còn chỗ và không cho hai người hái cùng một chỗ.
+Mỗi khu có một tấm bảng in ảnh vật phẩm và tên nghề (Hái táo, Hái cà phê, Hái nho) nằm sẵn trong thư mục nghề, chép repo là có. Mỗi bụi/cây có thời gian chờ riêng (mặc định 5 phút). Server tự kiểm tra khoảng cách, thời gian hái, túi còn chỗ và không cho hai người hái cùng một chỗ.
 
 ---
 
@@ -99,7 +99,7 @@ ensure hai_tao
 
 1. Console không có dòng đỏ `SCRIPT ERROR` của `hai_ca_phe`, `hai_nho`, `hai_tao`.
 2. Ra vườn cạnh xưởng rượu, giữ Alt nhìn vào bụi/cây thấy chữ **Hái cà phê / Hái nho / Hái táo**.
-3. Mỗi khu có bảng gỗ ghi tên nghề.
+3. Mỗi khu có bảng in ảnh vật phẩm và tên nghề.
 4. Hái xong, mở túi thấy Coffee Beans / Grape / Apple.
 
 Lỗi hay gặp:
@@ -121,7 +121,7 @@ Mỗi nghề chỉ cần sửa `config.lua` của nó, không cần đụng `cli
 | Thời gian bụi/cây mọc lại | `Config.Cooldown` (giây) |
 | Tỉ lệ cây táo ít / vừa / sai quả | `Config.Harvests` trong `hai_tao/config.lua` |
 | Động tác nhân vật | `Config.Animation` |
-| Bảng tên: chỗ dựng, vật thể, vị trí tấm chữ, chữ bị ngược | `Config.Sign` (`coords`, `models`, `plateOffset`, `flip`). Bật `debug = true` rồi gõ `/hai_tao_bang <model> <cao> <ra trước>` để thử ngay trong game |
+| Bảng tên: chỗ dựng, hướng, vật thể, vùng dán ảnh | `Config.Sign` (`coords`, `models`, `face`). Bật `debug = true` rồi gõ `/hai_tao_bang <cao mép trên> <lệch trước/sau> <rộng> <cao>` để chỉnh ngay trong game |
 | Hiện khung đỏ để soi vùng hái | `Config.Debug = true` (soi xong nhớ để lại `false`) |
 
 ### Thêm hoặc dời chỗ hái

@@ -60,14 +60,17 @@ Config.Trees = {
     vector4(-1797.4294, 2020.2780, 130.7937, 39.6259), -- cây 19
 }
 
--- Bảng tên khu hái (code bang_ten.lua, chữ ở images/bang_ten.png)
+-- Bảng tên khu hái (code bang_ten.lua, ảnh phủ mặt bảng ở images/bang_ten.png)
 Config.Sign = {
-    coords = vector4(-1753.9277, 2006.8948, 117.3028, 169.2146),  -- chỗ dựng bảng; số cuối là hướng mặt bảng
-    -- Vật thể làm bảng: dùng model đầu tiên có trong game
-    models = { 'tr_prop_tr_planning_board_01a', 'prop_fruitstand_b' },
-    plateOffset = vec3(0.0, -0.08, 1.4),  -- vị trí tấm chữ so với chân vật thể: (ngang, ra trước, cao) m
-    size = 1.6,          -- cỡ tấm chữ (m)
+    coords = vector4(-1753.9277, 2006.8948, 117.3028, 349.2146),  -- chỗ dựng bảng; số cuối là hướng bảng (cộng/trừ 180 để quay mặt ngược lại)
+    models = { 'tr_prop_tr_planning_board_01a' },  -- vật thể làm bảng
+    -- Vùng dán ảnh trên mặt bảng (m, tính từ chân vật thể). Để trống thì tự tính theo kích thước model.
+    face = {
+        -- top = 2.0,     -- độ cao mép trên
+        -- y = 0.0,       -- lệch ra trước/sau
+        -- width = 2.4,   -- bề ngang
+        -- height = 1.5,  -- chiều cao
+    },
     distance = 60.0,     -- dựng bảng khi người chơi ở trong khoảng này (m)
-    flip = false,        -- đổi thành true nếu chữ bị ngược như soi gương
-    debug = true,        -- bật lệnh /hai_tao_bang để thử model và vị trí; tắt khi xong
+    debug = true,        -- bật lệnh /hai_tao_bang để chỉnh vùng ảnh ngay trong game; tắt khi xong
 }
