@@ -4,10 +4,15 @@
 |---|---|---|
 | `hai_nho` | Hái nho ở vườn bên phải xưởng rượu | `grape` (có sẵn trong ox_inventory) |
 | `hai_ca_phe` | Hái cà phê ở vườn bên trái xưởng rượu | `coffee_beans` (mới) |
+| `hai_tao` | Hái táo: mở màn hình cây táo, kéo từng quả vào rổ | `apple` (mới) |
 
 ## Cách chơi
 
 Đến gần bụi cây, nhìn vào bụi (ox_target) và chọn **Hái nho** / **Hái cà phê**. Hái mất 5 giây, nhận 2–4 vật phẩm. Mỗi bụi mọc lại sau 5 phút. Server kiểm tra khoảng cách, thời gian hái, thời gian chờ và chỗ trống trong túi trước khi phát vật phẩm.
+
+## Hái táo
+
+Nhìn vào cây, chọn **Hái táo**. Màn hình hiện cây có 4–7 quả và một cái rổ; giữ chuột kéo từng quả vào rổ. Hết táo thì nhận đúng số quả đó. Esc hoặc nút X để dừng. Mỗi cây ra quả lại sau 5 phút. Tọa độ cây ở `hai_tao/config.lua` → `Config.Trees`. Xem thử màn hình: mở `hai_tao/web/index.html` bằng trình duyệt.
 
 ## Thêm tọa độ bụi
 
@@ -24,3 +29,13 @@ Mở `config.lua` của từng resource và thêm vào `Config.Points` mỗi b�
         description = 'Hạt cà phê vừa hái',
     },
 ```
+
+```lua
+    ['apple'] = {
+        label = 'Apple',
+        weight = 100,
+        description = 'Táo vừa hái',
+    },
+```
+
+Ảnh: `[ox]/ox_inventory/web/images/apple.png` (bản gốc `hai_tao/images/apple.png`).

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Hái táo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game" class="hidden">
+        <div class="panel">
+            <header>
+                <div>
+                    <h1>Hái táo</h1>
+                    <p class="hint">Giữ chuột vào quả táo và kéo thả vào rổ</p>
+                </div>
+                <button id="close" type="button" aria-label="Dừng hái">&times;</button>
+            </header>
+
+            <div id="field">
+                <svg class="tree" viewBox="0 0 400 360" aria-hidden="true">
+                    <path d="M186 360 L190 230 Q170 205 140 195 Q172 196 192 214 L196 170 L206 170 L208 214 Q230 192 262 190 Q232 204 212 232 L216 360 Z" fill="#7a4e2d"/>
+                    <path d="M196 360 L199 230 L203 230 L206 360 Z" fill="#5e3a1f" opacity=".5"/>
+                    <g fill="#3f8f3a">
+                        <circle cx="200" cy="120" r="92"/>
+                        <circle cx="118" cy="150" r="66"/>
+                        <circle cx="284" cy="150" r="66"/>
+                        <circle cx="150" cy="80" r="62"/>
+                        <circle cx="252" cy="80" r="62"/>
+                    </g>
+                    <g fill="#4ea547">
+                        <circle cx="180" cy="95" r="58"/>
+                        <circle cx="262" cy="125" r="44"/>
+                        <circle cx="128" cy="135" r="40"/>
+                    </g>
+                    <g fill="#5fb956" opacity=".8">
+                        <circle cx="165" cy="70" r="26"/>
+                        <circle cx="240" cy="62" r="20"/>
+                    </g>
+                </svg>
+
+                <div id="apples"></div>
+
+                <div id="basket">
+                    <div id="pile"></div>
+                    <svg viewBox="0 0 160 110" aria-hidden="true">
+                        <path d="M18 30 Q80 -22 142 30" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M8 34 H152 L136 104 H24 Z" fill="#c8894a" stroke="#6e431c" stroke-width="5" stroke-linejoin="round"/>
+                        <g stroke="#8a5a2b" stroke-width="3" opacity=".8">
+                            <path d="M14 56 H146 M18 78 H142"/>
+                            <path d="M44 34 L50 104 M80 34 V104 M116 34 L110 104"/>
+                        </g>
+                        <rect x="4" y="28" width="152" height="12" rx="6" fill="#a76a33" stroke="#6e431c" stroke-width="4"/>
+                    </svg>
+                    <div id="count">0 / 0</div>
+                </div>
+            </div>
+
+            <div id="done" class="hidden">Xong! Đã hái hết táo.</div>
+        </div>
+    </div>
+
+    <template id="apple-template">
+        <svg viewBox="0 0 48 52" aria-hidden="true">
+            <path d="M24 12 Q26 4 32 1" fill="none" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M27 9 Q36 2 42 8 Q34 14 27 9 Z" fill="#5fb956" stroke="#2f6b2b" stroke-width="1.5"/>
+            <path d="M24 14 C14 6 2 12 3 27 C4 42 15 51 24 47 C33 51 44 42 45 27 C46 12 34 6 24 14 Z" fill="#d7262c" stroke="#7d1014" stroke-width="2.5"/>
+            <ellipse cx="14" cy="24" rx="4" ry="7" fill="#fff" opacity=".35" transform="rotate(20 14 24)"/>
+        </svg>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
