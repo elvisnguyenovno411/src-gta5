@@ -12,8 +12,15 @@ shared_scripts {
     'bushes.lua',
 }
 
-client_script 'client.lua'
+client_scripts {
+    'client.lua',
+    'bang_ten.lua',
+}
 server_script 'server.lua'
+
+files {
+    'images/bang_ten.png',
+}
 
 dependencies {
     'ox_lib',

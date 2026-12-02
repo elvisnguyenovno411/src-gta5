@@ -11,7 +11,10 @@ shared_scripts {
     'config.lua',
 }
 
-client_script 'client.lua'
+client_scripts {
+    'client.lua',
+    'bang_ten.lua',
+}
 server_script 'server.lua'
 
 ui_page 'web/index.html'
@@ -22,6 +25,7 @@ files {
     'web/scene.js',
     'web/app.js',
     'web/apple_photo.png',
+    'images/bang_ten.png',
 }
 
 dependencies {

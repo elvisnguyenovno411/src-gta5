@@ -8,7 +8,7 @@ Bộ nghề nông cho server **Qbox (qbx_core)**, viết bằng Lua, dùng **ox_
 | Hái nho | `[nong_nghiep]/hai_nho` | Alt nhìn vào bụi → **Hái nho** → ngồi hái 5 giây | `grape` 2–4 |
 | Hái táo | `[nong_nghiep]/hai_tao` | Alt nhìn vào cây → **Hái táo** → màn hình kéo từng quả vào rổ | `apple` 1–12 (mỗi cây ngẫu nhiên) |
 
-Mỗi bụi/cây có thời gian chờ riêng (mặc định 5 phút). Server tự kiểm tra khoảng cách, thời gian hái, túi còn chỗ và không cho hai người hái cùng một chỗ.
+Mỗi khu có một bảng gỗ ghi tên nghề (Hái táo, Hái cà phê, Hái nho) nằm sẵn trong thư mục nghề, chép repo là có. Mỗi bụi/cây có thời gian chờ riêng (mặc định 5 phút). Server tự kiểm tra khoảng cách, thời gian hái, túi còn chỗ và không cho hai người hái cùng một chỗ.
 
 ---
 
@@ -99,7 +99,8 @@ ensure hai_tao
 
 1. Console không có dòng đỏ `SCRIPT ERROR` của `hai_ca_phe`, `hai_nho`, `hai_tao`.
 2. Ra vườn cạnh xưởng rượu, giữ Alt nhìn vào bụi/cây thấy chữ **Hái cà phê / Hái nho / Hái táo**.
-3. Hái xong, mở túi thấy Coffee Beans / Grape / Apple.
+3. Mỗi khu có bảng gỗ ghi tên nghề.
+4. Hái xong, mở túi thấy Coffee Beans / Grape / Apple.
 
 Lỗi hay gặp:
 
@@ -120,6 +121,7 @@ Mỗi nghề chỉ cần sửa `config.lua` của nó, không cần đụng `cli
 | Thời gian bụi/cây mọc lại | `Config.Cooldown` (giây) |
 | Tỉ lệ cây táo ít / vừa / sai quả | `Config.Harvests` trong `hai_tao/config.lua` |
 | Động tác nhân vật | `Config.Animation` |
+| Chỗ dựng bảng tên, cỡ bảng, nâng/hạ, chữ bị ngược | `Config.Sign` (`coords`, `size`, `raise`, `flip`) |
 | Hiện khung đỏ để soi vùng hái | `Config.Debug = true` (soi xong nhớ để lại `false`) |
 
 ### Thêm hoặc dời chỗ hái
@@ -141,14 +143,16 @@ Mỗi nghề chỉ cần sửa `config.lua` của nó, không cần đụng `cli
     bushes.lua           rải bụi theo hàng (chạy cả client và server)
     client.lua           vùng ox_target, quay mặt vào bụi, thanh tiến trình
     server.lua           kiểm tra và phát vật phẩm
-    images/              ảnh vật phẩm để chép sang ox_inventory
+    bang_ten.lua         dựng bảng tên khu hái
+    images/              ảnh vật phẩm (chép sang ox_inventory) và bang_ten.png
   hai_tao/
     fxmanifest.lua
     config.lua           cấu hình và tọa độ cây
     client.lua           vùng ox_target, mở/đóng màn hình kéo táo
     server.lua           quay số táo mỗi cây, kiểm tra, phát vật phẩm
+    bang_ten.lua         dựng bảng tên khu hái
     web/                 màn hình kéo táo (HTML, CSS, JS)
-    images/              ảnh vật phẩm để chép sang ox_inventory
+    images/              ảnh vật phẩm (chép sang ox_inventory) và bang_ten.png
 ```
 
 Luồng xử lý: client gọi `<tên nghề>:start` → server kiểm tra khoảng cách, thời gian chờ, chỗ trong túi → client chạy thanh tiến trình hoặc màn hình kéo táo → client gọi `<tên nghề>:finish` → server kiểm tra lại rồi mới phát vật phẩm.

@@ -52,3 +52,13 @@ Config.Rows = {
 -- Bụi lẻ không nằm trong hàng: vector3(x, y, z) hoặc vector4(x, y, z, hướng)
 Config.Points = {
 }
+
+-- Bảng tên khu hái (ảnh images/bang_ten.png, code bang_ten.lua)
+Config.Sign = {
+    coords = vector4(-1740.0701, 1976.4062, 119.7478, 288.0544),  -- chỗ dựng bảng (đứng tại đó lấy tọa độ)
+    size = 2.4,          -- cỡ bảng tính cả cọc (m)
+    raise = 0.0,         -- nâng (+) hoặc hạ (-) bảng nếu lơ lửng hay lún đất (m)
+    distance = 40.0,     -- hiện bảng khi người chơi ở trong khoảng này (m)
+    faceCamera = true,   -- true: bảng luôn quay về phía người xem; false: cố định theo hướng trong coords
+    flip = false,        -- đổi thành true nếu chữ bị ngược như soi gương
+}

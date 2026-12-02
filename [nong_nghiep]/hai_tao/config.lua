@@ -59,3 +59,13 @@ Config.Trees = {
     vector4(-1794.1445, 2011.7917, 128.1264, 26.7125), -- cây 18
     vector4(-1797.4294, 2020.2780, 130.7937, 39.6259), -- cây 19
 }
+
+-- Bảng tên khu hái (ảnh images/bang_ten.png, code bang_ten.lua)
+Config.Sign = {
+    coords = vector4(-1753.9277, 2006.8948, 117.3028, 169.2146),  -- chỗ dựng bảng (đứng tại đó lấy tọa độ)
+    size = 2.4,          -- cỡ bảng tính cả cọc (m)
+    raise = 0.0,         -- nâng (+) hoặc hạ (-) bảng nếu lơ lửng hay lún đất (m)
+    distance = 40.0,     -- hiện bảng khi người chơi ở trong khoảng này (m)
+    faceCamera = true,   -- true: bảng luôn quay về phía người xem; false: cố định theo hướng trong coords
+    flip = false,        -- đổi thành true nếu chữ bị ngược như soi gương
+}
