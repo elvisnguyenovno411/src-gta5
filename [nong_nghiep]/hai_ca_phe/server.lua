@@ -10,7 +10,7 @@ local function isNear(src, point)
     local coords = Config.Points[point]
     local ped = GetPlayerPed(src)
     if not coords or ped == 0 then return false end
-    return #(GetEntityCoords(ped) - coords) <= Config.MaxDistance
+    return #(GetEntityCoords(ped) - vec3(coords.x, coords.y, coords.z)) <= Config.MaxDistance
 end
 
 local function isTaken(src, point)

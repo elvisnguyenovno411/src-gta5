@@ -58,12 +58,24 @@ local function harvest(point)
     end
 end
 
-for index, coords in ipairs(Config.Points) do
-    exports.ox_target:addSphereZone({
+-- Tọa độ là chỗ người chơi đứng (z ở ngang hông). Dựng hộp xoay theo hướng nhìn,
+-- đẩy nhẹ về phía trước và kéo dài từ mặt đất lên trên đầu để tia nhìn trúng bụi.
+local function zoneFor(point)
+    local heading = type(point) == 'vector4' and point.w or 0.0
+    local rad = math.rad(heading)
+    local forward = Config.Zone.forward
+    local center = vec3(point.x - math.sin(rad) * forward, point.y + math.cos(rad) * forward, point.z - 0.3)
+    return center, heading
+end
+
+for index, point in ipairs(Config.Points) do
+    local center, heading = zoneFor(point)
+    exports.ox_target:addBoxZone({
         name = ('%s:%d'):format(resource, index),
-        coords = coords,
-        radius = Config.Radius,
-        debug = false,
+        coords = center,
+        size = vec3(Config.Zone.width, Config.Zone.length, Config.Zone.height),
+        rotation = heading,
+        debug = Config.Debug,
         options = {
             {
                 name = ('%s:harvest:%d'):format(resource, index),

@@ -11,7 +11,7 @@
 
 ## Thêm tọa độ bụi
 
-Mở `config.lua` của từng resource và thêm vào `Config.Points` mỗi bụi một dòng `vector3(x, y, z)`. Sau đó gõ `ensure hai_nho` hoặc `ensure hai_ca_phe` trong console txAdmin.
+Mở `config.lua` của từng resource và thêm vào `Config.Points` mỗi bụi một dòng `vector4(x, y, z, hướng)` (đứng sát bụi, nhìn vào bụi rồi lấy tọa độ). Sau đó gõ `ensure hai_nho` hoặc `ensure hai_ca_phe` trong console txAdmin.
 
 ## Vật phẩm trong ox_inventory
 
