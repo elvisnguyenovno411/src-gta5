@@ -58,12 +58,14 @@ Config.Rows = {
 Config.Points = {
 }
 
--- Bảng tên khu hái (ảnh images/bang_ten.png, code bang_ten.lua)
+-- Bảng tên khu hái (code bang_ten.lua, chữ ở images/bang_ten.png)
 Config.Sign = {
-    coords = vector4(-1753.9849, 1980.2069, 118.7460, 200.4850),  -- chỗ dựng bảng (đứng tại đó lấy tọa độ)
-    size = 2.4,          -- cỡ bảng tính cả cọc (m)
-    raise = 0.0,         -- nâng (+) hoặc hạ (-) bảng nếu lơ lửng hay lún đất (m)
-    distance = 40.0,     -- hiện bảng khi người chơi ở trong khoảng này (m)
-    faceCamera = true,   -- true: bảng luôn quay về phía người xem; false: cố định theo hướng trong coords
+    coords = vector4(-1753.9849, 1980.2069, 118.7460, 200.4850),  -- chỗ dựng bảng; số cuối là hướng mặt bảng
+    -- Vật thể làm bảng: dùng model đầu tiên có trong game
+    models = { 'tr_prop_tr_planning_board_01a', 'prop_fruitstand_b' },
+    plateOffset = vec3(0.0, -0.08, 1.4),  -- vị trí tấm chữ so với chân vật thể: (ngang, ra trước, cao) m
+    size = 1.6,          -- cỡ tấm chữ (m)
+    distance = 60.0,     -- dựng bảng khi người chơi ở trong khoảng này (m)
     flip = false,        -- đổi thành true nếu chữ bị ngược như soi gương
+    debug = true,        -- bật lệnh /hai_ca_phe_bang để thử model và vị trí; tắt khi xong
 }

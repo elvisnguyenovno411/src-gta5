@@ -121,7 +121,7 @@ Mỗi nghề chỉ cần sửa `config.lua` của nó, không cần đụng `cli
 | Thời gian bụi/cây mọc lại | `Config.Cooldown` (giây) |
 | Tỉ lệ cây táo ít / vừa / sai quả | `Config.Harvests` trong `hai_tao/config.lua` |
 | Động tác nhân vật | `Config.Animation` |
-| Chỗ dựng bảng tên, cỡ bảng, nâng/hạ, chữ bị ngược | `Config.Sign` (`coords`, `size`, `raise`, `flip`) |
+| Bảng tên: chỗ dựng, vật thể, vị trí tấm chữ, chữ bị ngược | `Config.Sign` (`coords`, `models`, `plateOffset`, `flip`). Bật `debug = true` rồi gõ `/hai_tao_bang <model> <cao> <ra trước>` để thử ngay trong game |
 | Hiện khung đỏ để soi vùng hái | `Config.Debug = true` (soi xong nhớ để lại `false`) |
 
 ### Thêm hoặc dời chỗ hái
