@@ -58,23 +58,14 @@ local function harvest(point)
     end
 end
 
--- Tọa độ là chỗ người chơi đứng (z ở ngang hông). Dựng hộp xoay theo hướng nhìn,
--- đẩy nhẹ về phía trước và kéo dài từ mặt đất lên trên đầu để tia nhìn trúng bụi.
-local function zoneFor(point)
-    local heading = type(point) == 'vector4' and point.w or 0.0
-    local rad = math.rad(heading)
-    local forward = Config.Zone.forward
-    local center = vec3(point.x - math.sin(rad) * forward, point.y + math.cos(rad) * forward, point.z - 0.3)
-    return center, heading
-end
-
-for index, point in ipairs(Config.Points) do
-    local center, heading = zoneFor(point)
+-- Tọa độ là chỗ người chơi đứng (z ở ngang hông), nên hạ tâm hộp xuống một chút
+-- và kéo dài từ mặt đất lên trên đầu để tia nhìn trúng bụi.
+for index, bush in ipairs(Config.Bushes) do
     exports.ox_target:addBoxZone({
         name = ('%s:%d'):format(resource, index),
-        coords = center,
+        coords = bush.coords - vec3(0.0, 0.0, 0.3),
         size = vec3(Config.Zone.width, Config.Zone.length, Config.Zone.height),
-        rotation = heading,
+        rotation = bush.heading,
         debug = Config.Debug,
         options = {
             {

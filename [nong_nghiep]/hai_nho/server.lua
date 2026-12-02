@@ -7,10 +7,10 @@ local function secondsLeft(point)
 end
 
 local function isNear(src, point)
-    local coords = Config.Points[point]
+    local bush = Config.Bushes[point]
     local ped = GetPlayerPed(src)
-    if not coords or ped == 0 then return false end
-    return #(GetEntityCoords(ped) - vec3(coords.x, coords.y, coords.z)) <= Config.MaxDistance
+    if not bush or ped == 0 then return false end
+    return #(GetEntityCoords(ped) - bush.coords) <= Config.MaxDistance
 end
 
 local function isTaken(src, point)
@@ -24,7 +24,7 @@ local function isTaken(src, point)
 end
 
 lib.callback.register(resource .. ':start', function(src, point)
-    if type(point) ~= 'number' or not Config.Points[point] then return false, 'invalid' end
+    if type(point) ~= 'number' or not Config.Bushes[point] then return false, 'invalid' end
     if not isNear(src, point) then return false, 'far' end
 
     local left = secondsLeft(point)
@@ -63,6 +63,6 @@ AddEventHandler('playerDropped', function()
     pending[source] = nil
 end)
 
-if #Config.Points == 0 then
-    print(('[%s] Chưa có tọa độ bụi nào trong config.lua (Config.Points).'):format(resource))
+if #Config.Bushes == 0 then
+    print(('[%s] Chưa có bụi nào trong config.lua (Config.Rows, Config.Points).'):format(resource))
 end
