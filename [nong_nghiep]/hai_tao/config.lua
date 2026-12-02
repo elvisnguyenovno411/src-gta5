@@ -6,7 +6,7 @@ Config.Apples = { min = 4, max = 7 }   -- số táo trên cây mỗi lần hái 
 
 Config.Cooldown = 300                  -- mỗi cây ra quả lại sau bao nhiêu giây
 Config.MinSecondsPerApple = 0.3        -- server từ chối nếu kéo xong nhanh hơn mức này (chống gian lận)
-Config.Debug = true                    -- hiện khung vùng hái để kiểm tra; đổi thành false khi xong
+Config.Debug = false                   -- hiện khung vùng hái để kiểm tra; đổi thành false khi xong
 
 -- Vùng hái quanh mỗi cây (hộp xoay theo hướng người đứng lấy tọa độ)
 Config.Zone = {
