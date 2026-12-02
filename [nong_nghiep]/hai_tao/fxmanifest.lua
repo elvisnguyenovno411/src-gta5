@@ -19,7 +19,9 @@ ui_page 'web/index.html'
 files {
     'web/index.html',
     'web/style.css',
+    'web/scene.js',
     'web/app.js',
+    'web/apple_photo.png',
 }
 
 dependencies {

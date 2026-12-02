@@ -4,79 +4,88 @@ html, body {
     margin: 0;
     height: 100%;
     background: transparent;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Segoe UI', 'Montserrat', Arial, sans-serif;
     user-select: none;
     overflow: hidden;
 }
 
 .hidden { display: none !important; }
 
+/* Toàn màn hình, làm tối cảnh game phía sau */
 #game {
     position: fixed;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(10, 14, 10, 0.45);
+    background: radial-gradient(ellipse at 60% 50%, rgba(18, 16, 30, 0.62), rgba(8, 6, 16, 0.82));
+    color: #fff;
 }
 
-.panel {
-    position: relative;
-    width: min(620px, 92vw);
-    padding: 18px 20px 20px;
-    border-radius: 18px;
-    background: linear-gradient(#cfe9f7, #eef7e6 70%);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    color: #2c2a22;
-}
-
-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.hint {
-    margin: 4px 0 0;
-    font-size: 14px;
-    color: #4d5a45;
-}
-
-#close {
-    width: 36px;
-    height: 36px;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.12);
-    color: #2c2a22;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-#close:hover { background: rgba(0, 0, 0, 0.22); }
-
-#field {
-    position: relative;
-    height: 400px;
-    margin-top: 10px;
-    border-radius: 12px;
-    background: linear-gradient(transparent 80%, #9ccc7a 80%);
-}
-
-.tree {
+#foliage {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 400px;
-    height: 360px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#title {
+    position: absolute;
+    top: 9vh;
+    right: 6vw;
+    text-align: left;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+#title h1 {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 64px);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+#title h1 strong { display: block; font-weight: 800; }
+#title h1 span { display: block; font-weight: 300; margin-left: -0.6em; }
+
+#title p {
+    margin: 1.6vh 0 0;
+    font-size: clamp(14px, 1.15vw, 20px);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#count {
+    margin-top: 1.2vh;
+    font-size: clamp(16px, 1.4vw, 24px);
+    font-weight: 700;
+    color: #ffd27a;
+}
+
+#basket {
+    position: absolute;
+    right: 3vw;
+    bottom: -1vh;
+    width: min(36vw, 640px);
+    aspect-ratio: 3 / 2;
+}
+
+#basket canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#basket.ready #basket-back { filter: drop-shadow(0 0 18px rgba(255, 220, 120, 0.7)); }
+
+#pile {
+    position: absolute;
+    inset: 0;
+}
+
+#pile img {
+    position: absolute;
+    width: 13%;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
 }
 
 #apples {
@@ -86,85 +95,70 @@ h1 {
 
 .apple {
     position: absolute;
-    width: 40px;
-    height: 44px;
+    width: clamp(56px, 6.6vw, 120px);
     cursor: grab;
     touch-action: none;
     transition: transform 0.15s;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
 }
 
-.apple:hover { transform: scale(1.12); }
+.apple:hover { transform: scale(1.08); }
 
 .apple.dragging {
     cursor: grabbing;
-    transform: scale(1.2);
+    transform: scale(1.14);
     transition: none;
     z-index: 10;
 }
 
-.apple.returning { transition: left 0.25s ease, top 0.25s ease; }
+.apple.returning { transition: left 0.3s ease, top 0.3s ease; }
 
-.apple svg { width: 100%; height: 100%; pointer-events: none; }
-
-#basket {
-    position: absolute;
-    right: 18px;
-    bottom: 14px;
-    width: 170px;
-    height: 130px;
+.apple img {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
 
-#basket > svg {
+#hint {
     position: absolute;
-    left: 5px;
-    bottom: 0;
-    width: 160px;
-    height: 110px;
+    left: 3vw;
+    bottom: 5vh;
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
-#basket.ready > svg { filter: drop-shadow(0 0 10px rgba(255, 230, 120, 0.95)); }
+#hint svg { width: clamp(52px, 4.4vw, 80px); height: auto; }
 
-/* Táo trong rổ: nằm đè lên miệng rổ cho thấy rõ */
-#pile {
-    position: absolute;
-    z-index: 1;
-    left: 30px;
-    right: 30px;
-    bottom: 70px;
-    height: 40px;
+#hint p {
+    margin: 0;
+    font-size: clamp(13px, 1vw, 18px);
+    line-height: 1.3;
 }
 
-#pile .apple-small {
-    position: absolute;
-    width: 26px;
-    height: 29px;
+#hint .esc {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.6);
 }
 
-#pile .apple-small svg { width: 100%; height: 100%; }
-
-#count {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    text-align: center;
-    font-weight: 700;
-    font-size: 15px;
-    color: #fff;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+kbd {
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.85em;
 }
 
 #done {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 45%;
     transform: translate(-50%, -50%);
-    padding: 14px 26px;
+    padding: 16px 34px;
     border-radius: 14px;
-    background: #2f8f3a;
-    color: #fff;
-    font-size: 20px;
+    background: rgba(47, 143, 58, 0.92);
+    font-size: clamp(18px, 1.6vw, 28px);
     font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
