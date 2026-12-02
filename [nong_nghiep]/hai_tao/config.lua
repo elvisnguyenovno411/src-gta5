@@ -10,11 +10,11 @@ Config.Debug = false                   -- hiện khung vùng hái để kiểm t
 
 -- Vùng hái quanh mỗi cây (hộp xoay theo hướng người đứng lấy tọa độ)
 Config.Zone = {
-    width = 5.0,     -- bề ngang (m)
-    length = 5.0,    -- bề sâu theo hướng nhìn (m)
-    height = 7.0,    -- chiều cao (m)
+    width = 6.0,     -- bề ngang (m)
+    length = 6.0,    -- bề sâu theo hướng nhìn (m)
+    height = 10.0,   -- chiều cao (m)
     forward = 1.5,   -- đẩy vùng về phía trước mặt người đứng, nơi có thân cây (m)
-    raise = 2.0,     -- nâng tâm vùng lên so với tọa độ (m): phủ từ dưới chân tới ngọn cây
+    raise = 0.5,     -- nâng tâm vùng lên so với tọa độ (m): phủ từ dưới chân tới ngọn cây
 }
 Config.MaxDistance = 6.0               -- server chỉ chấp nhận khi người chơi đứng gần cây trong khoảng này
 
