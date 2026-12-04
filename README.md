@@ -12,6 +12,8 @@ Mỗi khu có một tấm bảng in ảnh vật phẩm và tên nghề (Hái tá
 
 ---
 
+**Hai người cùng làm, server tự cập nhật:** xem [HUONG_DAN_TU_DONG_CAP_NHAT.md](HUONG_DAN_TU_DONG_CAP_NHAT.md). Push lên `main` là server chính tự kéo code và chạy lại đúng nghề vừa sửa.
+
 ## Cần có sẵn
 
 - Server Qbox (`qbx_core`), OneSync bật (mặc định của Qbox/txAdmin).

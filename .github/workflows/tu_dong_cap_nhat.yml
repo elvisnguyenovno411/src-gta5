@@ -47,7 +47,8 @@ jobs:
         with:
           sparse-checkout: .github
       - name: Keo code va chay lai nghe vua doi
-        shell: powershell
+        shell: cmd
         env:
           GH_TOKEN_DOC: ${{ github.token }}
-        run: '& "$env:GITHUB_WORKSPACE\.github\scripts\cap_nhat_server.ps1"'
+        # -ExecutionPolicy Bypass: may Windows mac dinh chan chay file .ps1
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File "%GITHUB_WORKSPACE%\.github\scripts\cap_nhat_server.ps1"
