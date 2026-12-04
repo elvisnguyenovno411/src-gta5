@@ -87,6 +87,7 @@ foreach ($f in $doi) {
 if ($resources.ContainsKey($ResTuCapNhat)) {
     Write-Output "::warning::Resource $ResTuCapNhat vua doi: can khoi dong lai server (hoac 'ensure $ResTuCapNhat' trong console) de nap ban moi."
     $resources.Remove($ResTuCapNhat)
+    if ($resources.Count -eq 0) { Write-Output 'Khong co nghe nao khac doi. Xong.'; exit 0 }
 }
 if ($resources.Count -eq 0) { Write-Output 'Khong co nghe nao doi (chi doi tai lieu). Xong.'; exit 0 }
 
@@ -125,7 +126,8 @@ if ($hong.Count -eq 0) { Write-Output 'Tat ca nghe da chay ban moi.'; exit 0 }
 # 4. Co nghe khong bat duoc: quay ve ban cu va chay lai ban cu.
 Write-Output ("::error::Nghe khong bat duoc voi ban moi:`n  " + ($hong -join "`n  "))
 Run-Git reset --hard $cu | Out-Null
-$lenhCu = foreach ($r in $resources.Values) { if ($r.TrongBanCu) { "ensure $($r.Ten)" } }
-$ketQuaCu = Gui-Lenh @($lenhCu)
+# Nghe da co o ban cu thi bat lai ban cu; nghe moi them thi tat di.
+$lenhCu = @(foreach ($r in $resources.Values) { if ($r.TrongBanCu) { "ensure $($r.Ten)" } else { "stop $($r.Ten)" } })
+$ketQuaCu = if ($lenhCu.Count -gt 0) { Gui-Lenh $lenhCu } else { @() }
 Write-Output ("Da quay ve ban cu $cu. Server tra loi:`n  " + (@($ketQuaCu) -join "`n  "))
 Bao-Loi "Ban $moi bi loi khi bat nghe nen server da quay ve ban $cu. Sua loi roi push lai."
