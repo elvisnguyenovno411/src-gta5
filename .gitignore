@@ -12,3 +12,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+# File trao đổi của tu_cap_nhat (chỉ có trên máy server)
+hang_doi.txt
+ket_qua.txt

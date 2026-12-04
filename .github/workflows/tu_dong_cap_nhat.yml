@@ -1,0 +1,53 @@
+# Tự động cập nhật server chính mỗi khi có code mới trên nhánh main.
+# Bước 1 chạy trên máy của GitHub: kiểm tra cú pháp mọi file .lua.
+# Bước 2 chạy trên máy server (self-hosted runner nhãn gta-server): kéo code, chạy lại nghề vừa đổi.
+# Bước 2 chỉ chạy khi biến repo TU_DONG_CAP_NHAT = bat (Settings > Secrets and variables > Actions > Variables).
+name: Tu dong cap nhat server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cap-nhat-server
+  cancel-in-progress: false
+
+jobs:
+  kiem_tra:
+    name: Kiem tra cu phap Lua
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cai Lua 5.4
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lua5.4
+      - name: luac -p moi file .lua
+        run: |
+          loi=0
+          while IFS= read -r -d '' f; do
+            if ! out=$(luac5.4 -p "$f" 2>&1); then
+              echo "::error file=${f#./}::$out"
+              loi=1
+            fi
+          done < <(find . -name '*.lua' -not -path './.git/*' -print0)
+          if [ "$loi" = 0 ]; then echo "Tat ca file .lua dung cu phap."; fi
+          exit $loi
+
+  cap_nhat:
+    name: Cap nhat server chinh
+    needs: kiem_tra
+    if: vars.TU_DONG_CAP_NHAT == 'bat'
+    runs-on: [self-hosted, gta-server]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Keo code va chay lai nghe vua doi
+        shell: powershell
+        env:
+          GH_TOKEN_DOC: ${{ github.token }}
+        run: '& "$env:GITHUB_WORKSPACE\.github\scripts\cap_nhat_server.ps1"'
